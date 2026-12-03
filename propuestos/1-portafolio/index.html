@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Propuesto 1 — Portafolio de la tostadora ALTURA con barra de navegación, menú móvil y cuatro tarjetas de proyecto.">
+  <title>Propuesto 01 · Portafolio — ALTURA</title>
+
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <nav class="blue-grey darken-4" role="navigation">
+    <div class="nav-wrapper container">
+      <a href="../../index.html" class="brand-logo">ALTURA<span class="logo-punto">.</span></a>
+      <a href="#" data-target="menu-portafolio" class="sidenav-trigger" aria-label="Abrir menú">
+        <i class="material-icons">menu</i>
+      </a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="#presentacion">La tostadora</a></li>
+        <li><a href="#lotes">Lotes</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="../../index.html">Índice</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <ul class="sidenav" id="menu-portafolio">
+    <li>
+      <div class="sidenav-encabezado">
+        <span class="mono">Sesión 17 · Propuesto 01</span>
+        <h5 style="margin: 6px 0 0;">Portafolio</h5>
+      </div>
+    </li>
+    <li><a href="#presentacion">La tostadora</a></li>
+    <li><a href="#lotes">Los cuatro lotes</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><div class="divider"></div></li>
+    <li><a href="../../index.html">← Volver al índice</a></li>
+  </ul>
+
+  <main>
+    <div class="container">
+      <div class="migas" role="navigation" aria-label="Ruta de navegación">
+        <a href="../../index.html">Índice</a>
+        <span>/</span>
+        <span>Propuestos</span>
+        <span>/</span>
+        <span>Propuesto 01</span>
+      </div>
+    </div>
+
+    <!-- Presentación -->
+    <section id="presentacion">
+      <div class="container">
+        <div class="row hero-portafolio">
+          <div class="col s12 m6 hero-portafolio__media">
+            <img src="../../assets/img/hero-lattes.jpg" alt="Dos lattes servidos en la barra de ALTURA" class="responsive-img">
+            <span class="hero-portafolio__sello mono">Barranco · desde 2019</span>
+          </div>
+          <div class="col s12 m6 hero-portafolio__texto cyan darken-4">
+            <p class="kicker">Propuesto 01 · Portafolio</p>
+            <h1 class="titulo-hero">Tostamos <br>lo que servimos.</h1>
+            <p class="hero-portafolio__lede">
+              Cuatro lotes de temporada, dos fincas aliadas y una barra que
+              cambia cada mes. Este es el portafolio de la tostadora: cada
+              tarjeta cuenta de dónde viene el café y cómo lo trabajamos.
+            </p>
+            <a href="#lotes" class="btn cyan darken-4 waves-effect waves-light">
+              Ver los lotes <i class="material-icons right">arrow_downward</i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tira-lotes">
+      <div class="container">
+        <div class="row" style="margin-bottom: 0;">
+          <div class="col s6 m3"><strong>04</strong><span>lotes de temporada</span></div>
+          <div class="col s6 m3"><strong>02</strong><span>fincas aliadas</span></div>
+          <div class="col s6 m3"><strong>01</strong><span>tueste por semana</span></div>
+          <div class="col s6 m3"><strong>12</strong><span>columnas en juego</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lotes / tarjetas -->
+    <section class="seccion-lotes" id="lotes">
+      <div class="container">
+        <div class="cabecera-lotes">
+          <div>
+            <p class="kicker">Los proyectos</p>
+            <h2>Cuatro lotes, cuatro historias</h2>
+          </div>
+          <span class="mono">col s12 m6 l3</span>
+        </div>
+
+        <div class="row">
+          <div class="col s12 m6 l3" data-revelar>
+            <article class="card tarjeta-lote">
+              <div class="card-image">
+                <img src="../../assets/img/granos-tostados.jpg" alt="Granos del lote Geisha recién tostados" loading="lazy">
+                <span class="card-title">Geisha N.º 05</span>
+              </div>
+              <div class="card-content">
+                <span class="lote-etiqueta mono">Cajamarca · 1 950 msnm</span>
+                <p>Lavado, tueste claro. Jazmín, durazno y miel de caña.</p>
+              </div>
+              <div class="card-action">
+                <a href="#contacto" data-lote="Geisha N.º 05">Ver ficha</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col s12 m6 l3" data-revelar>
+            <article class="card tarjeta-lote">
+              <div class="card-image">
+                <img src="../../assets/img/filtrado-luz.jpg" alt="Café filtrado a contraluz" loading="lazy">
+                <span class="card-title">Bourbon Rojo</span>
+              </div>
+              <div class="card-content">
+                <span class="lote-etiqueta mono">Cusco · 1 720 msnm</span>
+                <p>Natural, tueste medio. Ciruela, cacao y azúcar rubia.</p>
+              </div>
+              <div class="card-action">
+                <a href="#contacto" data-lote="Bourbon Rojo">Ver ficha</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col s12 m6 l3" data-revelar>
+            <article class="card tarjeta-lote">
+              <div class="card-image">
+                <img src="../../assets/img/latte-arte.jpg" alt="Latte con arte terminado en la barra" loading="lazy">
+                <span class="card-title">Mezcla de barra</span>
+              </div>
+              <div class="card-content">
+                <span class="lote-etiqueta mono">Dos fincas · 70 / 30</span>
+                <p>Base dulce para espresso. Chocolate, avellana y naranja.</p>
+              </div>
+              <div class="card-action">
+                <a href="#contacto" data-lote="Mezcla de barra">Ver ficha</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col s12 m6 l3" data-revelar>
+            <article class="card tarjeta-lote">
+              <div class="card-image">
+                <img src="../../assets/img/cafeteria-interior.jpg" alt="Interior de la cafetería ALTURA" loading="lazy">
+                <span class="card-title">Edición barra</span>
+              </div>
+              <div class="card-content">
+                <span class="lote-etiqueta mono">Rotativo · cada mes</span>
+                <p>Un microlote que cambia con la cosecha. Solo en tienda.</p>
+              </div>
+              <div class="card-action">
+                <a href="#contacto" data-lote="Edición barra">Ver ficha</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <p class="nota-rejilla mono">
+          Reduzca la ventana: 4 columnas en laptop → 2 en tableta → 1 en móvil.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer blue-grey darken-4" id="contacto">
+    <div class="container">
+      <div class="row pie-portafolio">
+        <div class="col s12 m7">
+          <h5 class="white-text">ALTURA · tostadora y barra</h5>
+          <p class="grey-text text-lighten-3">
+            Av. San Martín 315, Barranco. Pedidos de grano y mayoreo:
+            <a class="cyan-text text-lighten-2" href="mailto:hola@altura.cafe">hola@altura.cafe</a>.
+          </p>
+        </div>
+        <div class="col s12 m4 offset-m1">
+          <h6 class="white-text">Seguir</h6>
+          <ul class="pie-portafolio__lista">
+            <li><a class="grey-text text-lighten-3" href="#presentacion">La tostadora</a></li>
+            <li><a class="grey-text text-lighten-3" href="#lotes">Lotes</a></li>
+            <li><a class="grey-text text-lighten-3" href="../../index.html">Índice de la sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <div class="container">
+        © <span data-anio>2026</span> ALTURA · César Huaripaucar · UTP
+        <span class="right">Propuesto 01 — Materialize</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="../../assets/js/site.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+/* ============================================================
+   Propuesto 02 — Formulario de contacto
+   Panel oscuro editorial + tarjeta de formulario. La validación
+   vive en main.js; aquí se ajustan los acentos de la marca.
+   ============================================================ */
+
+.bloque-contacto {
+  margin-top: 18px;
+}
+
+.contacto-panel {
+  position: relative;
+  height: 100%;
+  padding: clamp(30px, 4vw, 46px);
+  background:
+    radial-gradient(130% 120% at 100% 0%, rgb(63 224 197 / 0.16), transparent 58%),
+    #0a1518;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio);
+  color: var(--tinta);
+  overflow: hidden;
+}
+
+.contacto-panel::after {
+  content: "";
+  position: absolute;
+  right: -90px;
+  bottom: -90px;
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgb(232 241 248 / 0.14);
+  border-radius: 50%;
+}
+
+.contacto-panel .kicker {
+  color: rgb(232 241 248 / 0.65);
+}
+
+.contacto-panel .kicker::before {
+  background: var(--acento-2);
+}
+
+.titulo-contacto {
+  color: var(--tinta);
+  font-size: clamp(2.7rem, 5.4vw, 4.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  margin-bottom: 18px;
+}
+
+.contacto-panel__lede {
+  max-width: 40ch;
+  color: rgb(232 241 248 / 0.76);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  margin-bottom: 30px;
+}
+
+.datos-contacto {
+  list-style: none;
+  margin: 0 0 26px;
+  padding: 0;
+  border-top: 1px solid rgb(232 241 248 / 0.16);
+}
+
+.datos-contacto li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgb(232 241 248 / 0.16);
+}
+
+.datos-contacto .material-icons {
+  color: var(--acento-2);
+  font-size: 20px;
+}
+
+.datos-contacto .mono {
+  display: block;
+  color: rgb(232 241 248 / 0.5);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.datos-contacto a,
+.datos-contacto p {
+  margin: 0;
+  color: var(--tinta);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.datos-contacto a:hover {
+  color: var(--acento-2);
+}
+
+.contacto-panel__nota {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px dashed rgb(232 241 248 / 0.25);
+  color: rgb(232 241 248 / 0.6);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+/* Tarjeta con formulario */
+.tarjeta-contacto {
+  border-top: 5px solid var(--acento);
+  margin-bottom: 48px;
+}
+
+.tarjeta-contacto .card-title {
+  font-size: 1.55rem;
+}
+
+.tarjeta-contacto__nota {
+  color: var(--tinta-3);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  margin: -4px 0 20px;
+}
+
+.tarjeta-contacto form .row {
+  margin-bottom: 0;
+}
+
+.tarjeta-contacto .input-field {
+  margin-top: 6px;
+  margin-bottom: 12px;
+}
+
+.tarjeta-contacto textarea.materialize-textarea {
+  min-height: 5.4rem;
+}
+
+/* Acentos de marca en los campos */
+.tarjeta-contacto .input-field input:focus + label,
+.tarjeta-contacto .input-field textarea:focus + label {
+  color: var(--acento) !important;
+}
+
+.tarjeta-contacto .input-field input:focus,
+.tarjeta-contacto .input-field textarea:focus {
+  border-bottom: 1px solid var(--acento);
+  box-shadow: 0 1px 0 0 var(--acento);
+}
+
+.tarjeta-contacto .input-field input.valid,
+.tarjeta-contacto .input-field textarea.valid {
+  border-bottom: 1px solid var(--ok);
+  box-shadow: 0 1px 0 0 var(--ok);
+}
+
+.tarjeta-contacto .input-field input.invalid,
+.tarjeta-contacto .input-field textarea.invalid {
+  border-bottom: 1px solid var(--error);
+  box-shadow: 0 1px 0 0 var(--error);
+}
+
+.tarjeta-contacto .input-field input:focus + label.active {
+  color: var(--acento) !important;
+}
+
+.casilla {
+  display: block;
+  margin: 12px 0 4px;
+}
+
+.casilla span {
+  font-size: 0.9rem;
+}
+
+.acciones-contacto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--linea);
+}
+
+.acciones-contacto .btn {
+  background: var(--acento);
+  color: var(--papel-claro);
+}
+
+.acciones-contacto .btn:hover,
+.acciones-contacto .btn:focus {
+  background: var(--acento-hondo);
+}
+
+.acciones-contacto .btn-flat {
+  color: var(--tinta-2);
+}
+
+.acciones-contacto .btn-flat:hover {
+  background: rgb(232 241 248 / 0.06);
+  color: var(--tinta);
+}
+
+/* Select */
+.dropdown-content li > a,
+.dropdown-content li > span {
+  color: var(--tinta);
+  font-size: 0.9rem;
+}
+
+/* Pie */
+.page-footer {
+  margin-top: 0;
+}
+
+@media (max-width: 992px) {
+  .contacto-panel {
+    margin-bottom: 28px;
+  }
+
+  .tarjeta-contacto {
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .titulo-contacto br {
+    display: none;
+  }
+
+  .contacto-panel {
+    padding: 26px 22px;
+  }
+
+  .tarjeta-contacto .card-content {
+    padding: 22px 20px;
+  }
+}

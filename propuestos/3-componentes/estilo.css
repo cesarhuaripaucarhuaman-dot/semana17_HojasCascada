@@ -1,0 +1,346 @@
+/* ============================================================
+   Propuesto 03 — Manual de la barra
+   Pestañas, acordeón, modal y botón flotante sobre superficie oscura.
+   ============================================================ */
+
+.portada-manual {
+  padding: clamp(30px, 4.5vw, 52px) 12px clamp(26px, 3.5vw, 38px);
+}
+
+.titulo-ej {
+  font-size: clamp(2.7rem, 5.8vw, 4.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin-bottom: 18px;
+}
+
+.sello-codigo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 20px;
+  background: var(--papel-claro);
+  border: 1px solid var(--linea-fuerte);
+  border-left: 4px solid var(--acento);
+  border-radius: var(--radio);
+  box-shadow: 6px 6px 0 rgb(var(--sombra) / 0.07);
+  transform: rotate(-1deg);
+}
+
+.sello-codigo .mono {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.sello-codigo .mono:last-child {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--linea-fuerte);
+}
+
+.sello-codigo code {
+  font-size: 1.05rem;
+  color: var(--acento-hondo);
+}
+
+/* Pestañas */
+.bloque-manual {
+  margin-top: 10px;
+}
+
+.caja-tabs {
+  background: var(--papel-claro);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-dura);
+  overflow: hidden;
+}
+
+.caja-tabs .tabs {
+  border-bottom: 1px solid var(--linea);
+  background: rgb(232 241 248 / 0.04);
+}
+
+.tab-panel {
+  padding: 0 !important;
+}
+
+.ficha-metodo {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 0;
+}
+
+.ficha-metodo > img {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+  border-right: 1px solid var(--linea);
+}
+
+.ficha-metodo > div {
+  padding: 26px 24px;
+}
+
+.ficha-metodo__titulo {
+  font-size: 1.45rem;
+  margin-bottom: 10px;
+}
+
+.ficha-metodo p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--tinta-2);
+}
+
+.lista-datos {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--linea);
+}
+
+.lista-datos li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--linea);
+  font-size: 0.82rem;
+}
+
+.lista-datos li span:first-child {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.lista-datos li span:last-child {
+  color: var(--tinta);
+  text-align: right;
+}
+
+/* Acordeón */
+.bloque-faq {
+  margin-top: 34px;
+}
+
+.cabecera-faq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.cabecera-faq h2 {
+  font-size: 1.7rem;
+  margin: 0;
+}
+
+.cabecera-faq .mono {
+  color: var(--tinta-3);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.collapsible-header .material-icons {
+  transition: transform 0.2s ease;
+}
+
+.collapsible li.active .collapsible-header .material-icons {
+  transform: rotate(180deg);
+}
+
+/* Panel de AutoInit */
+.panel-autoinit {
+  position: sticky;
+  top: 96px;
+  background: var(--papel-claro);
+  border: 1px solid var(--linea-fuerte);
+  border-top: 5px solid var(--tinta);
+  border-radius: var(--radio);
+  padding: 24px;
+  box-shadow: 6px 6px 0 rgb(var(--sombra) / 0.07);
+}
+
+.panel-autoinit__titulo {
+  font-size: 1.7rem;
+  margin-bottom: 14px;
+}
+
+.panel-autoinit .codigo pre {
+  font-size: 0.72rem;
+  padding: 16px;
+}
+
+.panel-autoinit__texto {
+  font-size: 0.86rem;
+  color: var(--tinta-2);
+  line-height: 1.6;
+}
+
+.lista-componentes {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.lista-componentes li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 0.84rem;
+  color: var(--tinta-2);
+  border-bottom: 1px dashed var(--linea);
+}
+
+.lista-componentes li:last-child {
+  border-bottom: 0;
+}
+
+.lista-componentes .material-icons {
+  font-size: 16px;
+  color: var(--ok);
+}
+
+.panel-autoinit__sin {
+  padding: 14px 16px;
+  background: rgb(251 113 133 / 0.06);
+  border: 1px dashed rgb(251 113 133 / 0.35);
+  border-radius: var(--radio);
+}
+
+.panel-autoinit__sin .mono {
+  color: var(--error);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.panel-autoinit__sin p {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--tinta-2);
+}
+
+.panel-autoinit__pie {
+  margin: 14px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--tinta-3);
+}
+
+.panel-autoinit__pie code {
+  font-size: 0.7rem;
+  background: rgb(232 241 248 / 0.06);
+  padding: 1px 4px;
+  border-radius: 2px;
+  color: var(--tinta);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Flotante */
+.fab-manual {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+}
+
+/* Modal */
+.modal {
+  max-width: 540px;
+  width: 92%;
+}
+
+.modal .modal-content {
+  padding: 26px 28px 10px;
+}
+
+.modal-datos {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+  padding: 14px 16px;
+  background: rgb(63 224 197 / 0.1);
+  border-left: 3px solid var(--acento-2);
+  border-radius: 2px;
+  font-size: 0.86rem;
+  color: var(--tinta);
+}
+
+.modal-nota {
+  font-size: 0.86rem;
+  color: var(--tinta-2);
+}
+
+.modal-nota a {
+  color: var(--acento-hondo);
+}
+
+.modal .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 992px) {
+  .sello-codigo {
+    margin-top: 26px;
+    transform: none;
+    max-width: 420px;
+  }
+
+  .panel-autoinit {
+    position: static;
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .ficha-metodo {
+    grid-template-columns: 1fr;
+  }
+
+  .ficha-metodo > img {
+    min-height: 200px;
+    height: 200px;
+    border-right: 0;
+    border-bottom: 1px solid var(--linea);
+  }
+}
+
+@media (max-width: 600px) {
+  .titulo-ej br {
+    display: none;
+  }
+
+  .caja-tabs .tabs .tab a {
+    font-size: 0.64rem;
+    padding: 0 8px;
+  }
+
+  .modal .modal-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .modal .modal-footer .btn,
+  .modal .modal-footer .btn-flat {
+    width: 100%;
+    text-align: center;
+  }
+}

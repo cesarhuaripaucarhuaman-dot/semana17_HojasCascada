@@ -1,0 +1,12 @@
+// ============================================================
+// ALTURA · Ejercicio 03 — tema propio de Materialize
+// Las variables se definen ANTES del @import: Materialize las
+// declara con !default y respeta el valor que ya existe.
+// ============================================================
+
+// 1. Colores propios
+$primary-color: #0e7c70;     // barra de navegación, pie y texto de pestañas
+$secondary-color: #b45309;   // botones, campos activos, interruptores, progreso
+
+// 2. Importar Materialize completo
+@import "materialize";

@@ -1,0 +1,319 @@
+/* ============================================================
+   Ejercicio 03 — Tema compilado con Sass
+   La página se viste con dist/custom.css; aquí solo se ordena el
+   contenido y se resaltan las piezas del laboratorio.
+   ============================================================ */
+
+.portada-sass {
+  padding: clamp(28px, 4vw, 46px) 12px clamp(30px, 4vw, 44px);
+  max-width: 840px;
+}
+
+.titulo-ej {
+  font-size: clamp(2.5rem, 5.6vw, 4.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+}
+
+.tema-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.tema-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  background: var(--papel-claro);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  color: var(--tinta-2);
+}
+
+.tema-chip .material-icons {
+  font-size: 15px;
+  color: var(--acento);
+}
+
+.tema-chip code {
+  color: var(--tinta);
+  font-size: 0.66rem;
+}
+
+.tema-chip--plano {
+  border-style: dashed;
+  background: transparent;
+  color: var(--tinta-3);
+}
+
+/* Muestra de componentes */
+.muestra {
+  background: var(--papel-claro);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-dura);
+  padding: 26px;
+  margin-bottom: 40px;
+}
+
+.muestra__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--tinta);
+}
+
+.muestra__titulo {
+  font-size: 1.55rem;
+  margin: 0;
+}
+
+.muestra__cabecera .mono {
+  color: var(--info);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.64rem;
+}
+
+.componente {
+  padding: 20px 0;
+  border-bottom: 1px dashed var(--linea);
+}
+
+.componente:last-of-type {
+  border-bottom: 0;
+}
+
+.componente__rotulo {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.componente__rotulo code {
+  color: var(--acento-hondo);
+  text-transform: none;
+}
+
+.componente__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 22px;
+}
+
+.componente__fila .btn {
+  margin: 0;
+}
+
+.componente__fila--interruptores {
+  gap: 18px 40px;
+}
+
+.componente__fila .switch,
+.componente__fila .lever {
+  margin: 0;
+}
+
+.componente__pie {
+  display: block;
+  margin-top: 8px;
+  color: var(--tinta-3);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.progress {
+  height: 7px;
+  border-radius: 99px;
+  background-color: var(--linea);
+  overflow: hidden;
+}
+
+.progress .determinate {
+  border-radius: 99px;
+}
+
+.muestra__nota {
+  margin: 6px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--linea);
+  font-size: 0.82rem;
+  color: var(--tinta-2);
+}
+
+/* Cajas de código */
+.caja-sass {
+  margin-bottom: 0;
+}
+
+.caja-sass pre {
+  font-size: 0.74rem;
+  line-height: 1.75;
+}
+
+.nota-sass {
+  margin: 18px 0 40px;
+  padding: 16px 18px;
+  border: 1px dashed var(--linea-fuerte);
+  border-radius: var(--radio);
+  background: rgb(14 124 112 / 0.06);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--tinta-2);
+}
+
+.nota-sass code {
+  font-size: 0.74rem;
+  background: rgb(14 124 112 / 0.1);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+/* Paneles de análisis */
+.examenes {
+  margin-top: 6px;
+}
+
+.panel-var {
+  height: 100%;
+  background: var(--papel-claro);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio);
+  padding: 24px;
+}
+
+.panel-var__titulo {
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+}
+
+.variable {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--linea);
+}
+
+.variable__muestra {
+  width: 42px;
+  height: 42px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+}
+
+.variable code {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--tinta);
+}
+
+.variable p {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--tinta-2);
+}
+
+.verificacion {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: check;
+}
+
+.verificacion li {
+  counter-increment: check;
+  position: relative;
+  padding: 11px 0 11px 30px;
+  border-top: 1px solid var(--linea);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+
+.verificacion li::before {
+  content: counter(check, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 12px;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: var(--acento);
+}
+
+.verificacion code {
+  font-size: 0.72rem;
+  background: rgb(232 241 248 / 0.06);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+/* Pie */
+.pie-sass {
+  padding-top: 38px;
+  margin-bottom: 0 !important;
+}
+
+.pie-sass h6 {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pie-sass__lista {
+  margin: 0;
+}
+
+.pie-sass__lista li {
+  line-height: 1.9;
+}
+
+.pie-sass__lista a {
+  font-size: 0.86rem;
+}
+
+@media (max-width: 992px) {
+  .muestra {
+    margin-bottom: 32px;
+  }
+
+  .nota-sass {
+    margin-bottom: 32px;
+  }
+
+  .panel-var--lista {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .titulo-ej br {
+    display: none;
+  }
+
+  .muestra {
+    padding: 20px;
+  }
+
+  .tema-chip {
+    font-size: 0.62rem;
+  }
+}

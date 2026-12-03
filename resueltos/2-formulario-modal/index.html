@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ejercicio resuelto 2 — Formulario con validación, modal de términos y aviso con Materialize.">
+  <title>Ej. 02 · Reserva con modal — ALTURA</title>
+
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <nav class="blue-grey darken-4" role="navigation">
+    <div class="nav-wrapper container">
+      <a href="../../index.html" class="brand-logo">ALTURA<span class="logo-punto">.</span></a>
+      <ul class="right">
+        <li><a href="../../index.html">← Índice</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+      <div class="migas" role="navigation" aria-label="Ruta de navegación">
+        <a href="../../index.html">Índice</a>
+        <span>/</span>
+        <span>Resueltos</span>
+        <span>/</span>
+        <span>Ejercicio 02</span>
+      </div>
+    </div>
+
+    <div class="container">
+      <header class="portada-form">
+        <p class="kicker">Ejercicio 02 · Formulario, modal y aviso</p>
+        <h1 class="titulo-ej">Reserva tu lugar <br>en la mesa de cata.</h1>
+        <p class="lede">
+          Etiquetas que suben al escribir, correo que se corrige en verde,
+          términos dentro de un modal y un aviso breve al confirmar.
+        </p>
+      </header>
+
+      <div class="row">
+        <div class="col s12 l7">
+          <div class="card tarjeta-form">
+            <div class="card-content">
+              <span class="card-title">Registro de la cata</span>
+              <p class="mono tarjeta-form__nota">Todos los campos marcados se validan antes de enviar.</p>
+
+              <form id="registro" novalidate>
+                <div class="row">
+                  <div class="input-field col s12 m6">
+                    <input id="nombres" type="text" class="validate" required minlength="2"
+                           data-error="Ingresa al menos dos letras" autocomplete="given-name">
+                    <label for="nombres">Nombres</label>
+                    <span class="helper-text" data-error="Ingresa al menos dos letras"></span>
+                  </div>
+
+                  <div class="input-field col s12 m6">
+                    <input id="apellidos" type="text" class="validate" required minlength="2"
+                           data-error="Ingresa tus apellidos" autocomplete="family-name">
+                    <label for="apellidos">Apellidos</label>
+                    <span class="helper-text" data-error="Ingresa tus apellidos"></span>
+                  </div>
+
+                  <div class="input-field col s12">
+                    <input id="correo" type="email" class="validate" required
+                           data-error="Falta el @ o el dominio" data-success="Correo válido"
+                           autocomplete="email">
+                    <label for="correo">Correo</label>
+                    <span class="helper-text" data-error="Falta el @ o el dominio" data-success="Correo válido"></span>
+                  </div>
+
+                  <div class="input-field col s12">
+                    <select id="sede" required>
+                      <option value="" disabled selected>Elige una sede</option>
+                      <option value="barranco">Barranco · sede principal</option>
+                      <option value="miraflores">Miraflores · barra de temporada</option>
+                    </select>
+                    <label>Sede</label>
+                  </div>
+
+                  <div class="input-field col s12">
+                    <textarea id="comentario" class="materialize-textarea" data-length="180"
+                              placeholder=" "></textarea>
+                    <label for="comentario">Comentario (opcional)</label>
+                    <span class="helper-text">Alergias, nivel de experiencia o acompañantes.</span>
+                  </div>
+
+                  <div class="col s12">
+                    <label class="casilla">
+                      <input type="checkbox" id="acepto" class="filled-in">
+                      <span>Acepto los <a href="#terminos" class="modal-trigger">términos de la cata</a></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-acciones">
+                  <button class="btn cyan darken-4 waves-effect waves-light" type="submit">
+                    Reservar cupo <i class="material-icons right">send</i>
+                  </button>
+                  <button class="btn-flat waves-effect" type="reset">Limpiar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col s12 l4 offset-l1">
+          <aside class="ficha-cata" aria-label="Datos de la cata">
+            <p class="kicker" style="margin-bottom: 14px;">Ficha de la cata</p>
+            <h2 class="ficha-cata__titulo">Origen y tueste</h2>
+            <dl>
+              <dt>Fecha</dt><dd>Sábado 13 de diciembre</dd>
+              <dt>Hora</dt><dd>4:00 p. m.</dd>
+              <dt>Duración</dt><dd>90 minutos</dd>
+              <dt>Sede</dt><dd>Barranco, Lima</dd>
+              <dt>Cupos</dt><dd>6 de 10</dd>
+              <dt>Aporte</dt><dd>S/ 45 por persona</dd>
+            </dl>
+            <p class="ficha-cata__nota">
+              Se cata a ciegas, sin azúcar y con agua entre tazas. Llevamos
+              cucharas de plata y fichas para anotar.
+            </p>
+          </aside>
+
+          <div class="nota-form">
+            <span class="mono">Para probar</span>
+            <p>Escribe un correo sin @ y sal del campo: el subrayado y el mensaje se vuelven rojos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal de términos: se abre con modal-trigger -->
+  <div id="terminos" class="modal">
+    <div class="modal-content">
+      <p class="kicker" style="margin-bottom: 10px;">Antes de confirmar</p>
+      <h5>Términos de la cata</h5>
+      <p>
+        Usamos tus datos solo para confirmar el cupo y avisarte si cambia la
+        fecha. No se comparten con terceros ni se usan para publicidad.
+      </p>
+      <p>
+        Si no puedes asistir, avísanos con 24 horas de anticipación: el cupo
+        pasa a la lista de espera y el aporte queda para la siguiente fecha.
+      </p>
+      <ul class="browser-default terminos-lista">
+        <li>Llega diez minutos antes; empezamos puntual.</li>
+        <li>No se necesita experiencia previa.</li>
+        <li>La cata incluye cuatro tazas de 60 ml.</li>
+      </ul>
+    </div>
+    <div class="modal-footer">
+      <a href="#!" class="modal-close waves-effect btn-flat">Cerrar</a>
+      <a href="#!" class="modal-close waves-effect waves-light btn cyan darken-4" data-aceptar>Entendido, acepto</a>
+    </div>
+  </div>
+
+  <footer class="page-footer blue-grey darken-4">
+    <div class="footer-copyright">
+      <div class="container">
+        © <span data-anio>2026</span> ALTURA · César Huaripaucar · UTP
+        <span class="right">Ejercicio 02 — Materialize 1.0.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="../../assets/js/site.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

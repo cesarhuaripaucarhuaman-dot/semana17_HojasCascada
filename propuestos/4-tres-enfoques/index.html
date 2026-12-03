@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Propuesto 4 — La misma tarjeta de producto con Materialize, Bootstrap 5 y CSS propio, con tabla comparativa.">
+  <title>Propuesto 04 · Una tarjeta, tres enfoques — ALTURA</title>
+
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <nav class="blue-grey darken-4" role="navigation">
+    <div class="nav-wrapper container">
+      <a href="../../index.html" class="brand-logo">ALTURA<span class="logo-punto">.</span></a>
+      <ul class="right">
+        <li><a href="../../index.html">← Índice</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+      <div class="migas" role="navigation" aria-label="Ruta de navegación">
+        <a href="../../index.html">Índice</a>
+        <span>/</span>
+        <span>Propuestos</span>
+        <span>/</span>
+        <span>Propuesto 04</span>
+      </div>
+
+      <header class="portada-tres">
+        <div class="row" style="margin-bottom: 0;">
+          <div class="col s12 l8">
+            <p class="kicker">Propuesto 04 · Mismo diseño, tres enfoques</p>
+            <h1 class="titulo-ej">Una tarjeta, <br>tres maneras.</h1>
+            <p class="lede">
+              El mismo producto —Geisha N.º 05, 250 g, S/ 68— resuelto con
+              Materialize, con Bootstrap 5 y con CSS propio al estilo Material.
+              Misma foto, mismo texto, distinta estrategia.
+            </p>
+          </div>
+          <div class="col s12 l3 offset-l1">
+            <div class="ficha-comparativa">
+              <span class="mono">Ficha del producto</span>
+              <strong>Geisha N.º 05</strong>
+              <dl>
+                <dt>Peso</dt><dd>250 g</dd>
+                <dt>Precio</dt><dd>S/ 68</dd>
+                <dt>Tueste</dt><dd>Claro</dd>
+                <dt>Origen</dt><dd>Cajamarca</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="tres-enfoques" aria-label="Tres versiones de la tarjeta">
+        <div class="demo demo-materialize">
+          <div class="demo__cabecera">
+            <span class="demo__letra">A</span>
+            <div>
+              <h2 class="demo__titulo">Materialize</h2>
+              <span class="mono">card · card-image · card-action</span>
+            </div>
+            <span class="demo__peso">CDN</span>
+          </div>
+          <!-- TARJETA-MATERIALIZE-INICIO -->
+          <article class="card">
+            <div class="card-image">
+              <img src="../../assets/img/granos-tostados.jpg" alt="Granos del lote Geisha N.º 05" loading="lazy">
+              <span class="card-title">Geisha N.º 05</span>
+            </div>
+            <div class="card-content">
+              <span class="mono">Cajamarca · 250 g · tueste claro</span>
+              <p>Jazmín, durazno y miel de caña. Un lote de altura para filtrado.</p>
+              <strong class="demo-precio">S/ 68</strong>
+            </div>
+            <div class="card-action">
+              <a href="#veredicto">Comprar</a>
+              <a href="#tabla">Ficha</a>
+            </div>
+          </article>
+          <!-- TARJETA-MATERIALIZE-FIN -->
+        </div>
+
+        <div class="demo demo-bootstrap">
+          <div class="demo__cabecera">
+            <span class="demo__letra">B</span>
+            <div>
+              <h2 class="demo__titulo">Bootstrap 5</h2>
+              <span class="mono">card · card-img-top · card-body</span>
+            </div>
+            <span class="demo__peso">CDN</span>
+          </div>
+          <!-- TARJETA-BOOTSTRAP-INICIO -->
+          <article class="card h-100">
+            <img src="../../assets/img/granos-tostados.jpg" class="card-img-top" alt="Granos del lote Geisha N.º 05" loading="lazy">
+            <div class="card-body d-flex flex-column">
+              <p class="text-uppercase text-secondary small mb-1">Cajamarca · 250 g</p>
+              <h3 class="card-title h5">Geisha N.º 05</h3>
+              <p class="card-text text-secondary">
+                Jazmín, durazno y miel de caña. Un lote de altura para filtrado.
+              </p>
+              <p class="fs-4 fw-semibold mb-3">S/ 68</p>
+              <a href="#veredicto" class="btn btn-primary mt-auto">Comprar</a>
+            </div>
+          </article>
+          <!-- TARJETA-BOOTSTRAP-FIN -->
+        </div>
+
+        <div class="demo demo-propia">
+          <div class="demo__cabecera">
+            <span class="demo__letra">C</span>
+            <div>
+              <h2 class="demo__titulo">CSS propio</h2>
+              <span class="mono">roles Material 3 · sin framework</span>
+            </div>
+            <span class="demo__peso">local</span>
+          </div>
+          <!-- TARJETA-PROPIA-INICIO -->
+          <article class="propia">
+            <div class="propia__media">
+              <img src="../../assets/img/granos-tostados.jpg" alt="Granos del lote Geisha N.º 05" loading="lazy">
+              <span class="propia__chip">Tueste claro</span>
+            </div>
+            <div class="propia__cuerpo">
+              <span class="propia__origen">Cajamarca · 250 g</span>
+              <h3 class="propia__nombre">Geisha N.º 05</h3>
+              <p class="propia__notas">Jazmín, durazno y miel de caña. Un lote de altura para filtrado.</p>
+              <div class="propia__pie">
+                <strong class="propia__precio">S/ 68</strong>
+                <a class="propia__boton" href="#veredicto">Comprar</a>
+              </div>
+            </div>
+          </article>
+          <!-- TARJETA-PROPIA-FIN -->
+        </div>
+      </section>
+
+      <section class="tabla-bloque" id="tabla">
+        <div class="cabecera-tabla">
+          <div>
+            <p class="kicker">Lo que se puede medir</p>
+            <h2>Comparación sobre esta entrega</h2>
+          </div>
+          <span class="mono">líneas contadas en estos archivos</span>
+        </div>
+
+        <div class="tabla-envoltura">
+          <table class="tabla-enfoques">
+            <thead>
+              <tr>
+                <th scope="col">Criterio</th>
+                <th scope="col">Materialize</th>
+                <th scope="col">Bootstrap 5</th>
+                <th scope="col" class="col-propia">CSS propio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Líneas de HTML de la tarjeta</th>
+                <td><strong data-lineas="materialize">15</strong></td>
+                <td><strong data-lineas="bootstrap">12</strong></td>
+                <td><strong data-lineas="propia">15</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">CSS específico de la tarjeta</th>
+                <td>0 propias<br><span>piel compartida en base.css</span></td>
+                <td>0 propias<br><span>Bootstrap ya lo trae</span></td>
+                <td><strong data-lineas="propia-css">93</strong><br><span>escrito para esta página</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Dependencia externa</th>
+                <td>CSS + JS si hay componentes<br><span>~150 KB de CSS</span></td>
+                <td>CSS (~230 KB) + JS opcional<br><span>bundle completo</span></td>
+                <td>Solo base.css del proyecto<br><span>sin CDN para la tarjeta</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Apariencia por defecto</th>
+                <td>Material 1: plana, sombra marcada, ondas</td>
+                <td>Neutra y contemporánea; azul de marca</td>
+                <td>Material 3 editorial, cálida y propia</td>
+              </tr>
+              <tr>
+                <th scope="row">Personalización</th>
+                <td>Dos variables Sass y recompilar</td>
+                <td>Variables CSS <code>--bs-*</code> y utilidades</td>
+                <td>Total: cada regla es del proyecto</td>
+              </tr>
+              <tr>
+                <th scope="row">Mantenimiento</th>
+                <td>Versión 1.0.0 sin releases recientes</td>
+                <td>Activo, con releases periódicos</td>
+                <td>Depende del equipo que lo escriba</td>
+              </tr>
+              <tr>
+                <th scope="row">Curva de aprendizaje</th>
+                <td>Baja: clases sobre HTML corriente</td>
+                <td>Baja-media: rejilla y utilidades</td>
+                <td>Media: hay que decidir cada detalle</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tabla-ayuda mono">Desliza la tabla para ver Bootstrap y CSS propio →</p>
+      </section>
+
+      <section class="veredicto" id="veredicto">
+        <div class="row" style="margin-bottom: 0;">
+          <div class="col s12 l7">
+            <p class="kicker">Con cuál trabajaría</p>
+            <h2 class="veredicto__titulo">Bootstrap para empezar; CSS propio cuando la marca manda.</h2>
+            <p>
+              En un proyecto nuevo y de larga duración elegiría <strong>Bootstrap 5</strong>:
+              recibe mantenimiento, tiene documentación viva y resuelve rejilla,
+              formularios y componentes sin escribir media queries desde cero.
+              Si el requisito fuera Material 3, usaría <strong>Material Web</strong>
+              (sesión 16), no Materialize.
+            </p>
+            <p>
+              Para una pieza de marca pequeña —como esta tarjeta— el
+              <strong>CSS propio</strong> da el mejor acabado y no arrastra un
+              framework entero. Materialize lo dejaría para aprender, para
+              prototipos rápidos o para mantener un proyecto que ya lo usa.
+            </p>
+          </div>
+          <div class="col s12 l4 offset-l1">
+            <div class="veredicto__caja">
+              <span class="mono">Decisión rápida</span>
+              <ul>
+                <li><span>A</span> Aprender o prototipar → Materialize</li>
+                <li><span>B</span> Producto nuevo mantenible → Bootstrap 5</li>
+                <li><span>C</span> Marca propia y pocas piezas → CSS propio</li>
+              </ul>
+              <p class="veredicto__nota">
+                Las líneas de la tabla se contaron con los marcadores de
+                <code>index.html</code> y <code>estilo.css</code> de esta carpeta.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="page-footer blue-grey darken-4">
+    <div class="footer-copyright">
+      <div class="container">
+        © <span data-anio>2026</span> ALTURA · César Huaripaucar · UTP
+        <span class="right">Propuesto 04 — tres enfoques</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/site.js"></script>
+</body>
+</html>

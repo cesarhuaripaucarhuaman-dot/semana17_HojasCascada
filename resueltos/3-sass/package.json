@@ -1,0 +1,15 @@
+{
+  "name": "altura-sesion17-sass",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ejercicio resuelto 3 — tema de Materialize compilado con Sass",
+  "scripts": {
+    "compilar": "sass --quiet --load-path=node_modules/materialize-css/sass src/custom.scss dist/custom.css"
+  },
+  "dependencies": {
+    "materialize-css": "1.0.0"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}

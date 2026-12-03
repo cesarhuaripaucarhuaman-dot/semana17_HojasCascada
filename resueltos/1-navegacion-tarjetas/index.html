@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ejercicio resuelto 1 — Barra de navegación, rejilla de tarjetas y botón flotante con Materialize.">
+  <title>Ej. 01 · Barra, rejilla y flotante — ALTURA</title>
+
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <!-- Materialize por CDN (requiere internet) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <!-- Identidad del proyecto y ajustes de esta página, después del framework -->
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <nav class="blue-grey darken-4" role="navigation">
+    <div class="nav-wrapper container">
+      <a href="../../index.html" class="brand-logo">ALTURA<span class="logo-punto">.</span></a>
+      <a href="#" data-target="menu-lateral" class="sidenav-trigger" aria-label="Abrir menú">
+        <i class="material-icons">menu</i>
+      </a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#lectura">Rejilla</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="../../index.html">Índice</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <ul class="sidenav" id="menu-lateral">
+    <li>
+      <div class="sidenav-encabezado">
+        <span class="mono">Sesión 17 · Ejercicio 01</span>
+        <h5 style="margin: 6px 0 0;">Barra y rejilla</h5>
+      </div>
+    </li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#lectura">Cómo se arma la rejilla</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><div class="divider"></div></li>
+    <li><a href="../../index.html">← Volver al índice</a></li>
+  </ul>
+
+  <main>
+    <div class="container">
+      <div class="migas" role="navigation" aria-label="Ruta de navegación">
+        <a href="../../index.html">Índice</a>
+        <span>/</span>
+        <span>Resueltos</span>
+        <span>/</span>
+        <span>Ejercicio 01</span>
+      </div>
+    </div>
+
+    <header class="portada-ej container">
+      <div class="row" style="margin-bottom: 0;">
+        <div class="col s12 l7">
+          <p class="kicker">Ejercicio 01 · Barra, rejilla y botón flotante</p>
+          <h1 class="titulo-ej">Café que se sirve <br>en movimiento.</h1>
+          <p class="lede">
+            Tres servicios de barra para eventos. La página usa la barra de
+            navegación con menú lateral en móvil, la rejilla de doce columnas y un
+            botón flotante que pide disponibilidad con un solo toque.
+          </p>
+        </div>
+        <div class="col s12 l4 offset-l1">
+          <aside class="panel-rejilla" aria-label="Rejilla en vivo">
+            <div class="panel-rejilla__cabecera">
+              <span class="mono">Rejilla en vivo</span>
+              <span class="pantalla">pantalla <strong data-pantalla>l</strong></span>
+            </div>
+            <div class="mapa" aria-hidden="true">
+              <span class="mapa__bloque mapa__bloque--a" data-bloque></span>
+              <span class="mapa__bloque mapa__bloque--b" data-bloque></span>
+              <span class="mapa__bloque mapa__bloque--c" data-bloque></span>
+            </div>
+            <p class="panel-rejilla__nota">
+              <code>col s12 m6 l4</code> → <span data-columnas>3 columnas</span>
+            </p>
+            <ul class="panel-rejilla__claves mono">
+              <li><span>móvil</span><span>1</span></li>
+              <li><span>tableta</span><span>2</span></li>
+              <li><span>laptop</span><span>3</span></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </header>
+
+    <section class="seccion-servicios" id="servicios">
+      <div class="container">
+        <div class="cabecera-servicios">
+          <h2 class="titulo-seccion">Lo que llevamos a tu evento</h2>
+          <span class="mono">03 servicios · tarjetas con <code>card</code></span>
+        </div>
+
+        <div class="row">
+          <!-- s12: una columna · m6: dos · l4: tres -->
+          <div class="col s12 m6 l4" data-revelar>
+            <article class="card">
+              <div class="card-image">
+                <img src="../../assets/img/latte-arte.jpg" alt="Taza con arte latte sobre la barra" loading="lazy">
+                <span class="card-title">Cata guiada</span>
+              </div>
+              <div class="card-content">
+                <p>Cuatro cafés, una mesa y un barista que explica qué cambia entre lotes, tuestes y métodos.</p>
+              </div>
+              <div class="card-action">
+                <a href="#contacto">Reservar una fecha</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col s12 m6 l4" data-revelar>
+            <article class="card">
+              <div class="card-image">
+                <img src="../../assets/img/barra-filtrado.jpg" alt="Barra de filtrado lista para servir" loading="lazy">
+                <span class="card-title">Barra móvil</span>
+              </div>
+              <div class="card-content">
+                <p>Espresso, filtrado y bebidas frías para ferias, oficinas y matrimonios. Llegamos con todo.</p>
+              </div>
+              <div class="card-action">
+                <a href="#contacto">Pedir cotización</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col s12 m12 l4" data-revelar>
+            <article class="card">
+              <div class="card-image">
+                <img src="../../assets/img/saco-granos.jpg" alt="Saco de granos junto a la mesa de formación" loading="lazy">
+                <span class="card-title">Formación</span>
+              </div>
+              <div class="card-content">
+                <p>Talleres de método y calibración para equipos de cocina y sala. Dos sesiones, cupo de seis.</p>
+              </div>
+              <div class="card-action">
+                <a href="#contacto">Ver temario</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion-lectura" id="lectura">
+      <div class="container">
+        <div class="row">
+          <div class="col s12 l4">
+            <p class="kicker">Lectura del ejercicio</p>
+            <h2 class="titulo-seccion">Tres piezas, una sola página</h2>
+          </div>
+          <div class="col s12 l8">
+            <div class="row lectura">
+              <div class="col s12 m4">
+                <div class="lectura__item">
+                  <span class="lectura__num">01</span>
+                  <h6>Barra adaptable</h6>
+                  <p><code>hide-on-med-and-down</code> esconde el menú escritorio; <code>sidenav-trigger</code> y <code>data-target</code> abren el lateral.</p>
+                </div>
+              </div>
+              <div class="col s12 m4">
+                <div class="lectura__item">
+                  <span class="lectura__num">02</span>
+                  <h6>Rejilla de 12</h6>
+                  <p>Cada tarjeta ocupa 12, 6 y 4 columnas según el ancho. La fila decide cuándo bajar a la siguiente línea.</p>
+                </div>
+              </div>
+              <div class="col s12 m4">
+                <div class="lectura__item">
+                  <span class="lectura__num">03</span>
+                  <h6>Onda y aviso</h6>
+                  <p><code>waves-effect</code> da la onda al pulsar; el botón flotante responde con <code>M.toast()</code>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <a class="btn-floating btn-large cyan darken-4 waves-effect waves-light fab-fijo tooltipped"
+       data-fab data-position="left" data-tooltip="Agendar una barra" aria-label="Agendar una barra">
+      <i class="material-icons">add</i>
+    </a>
+  </main>
+
+  <footer class="page-footer blue-grey darken-4" id="contacto">
+    <div class="container">
+      <div class="row pie-ejercicio">
+        <div class="col s12 m6">
+          <h5 class="white-text">ALTURA · barra para eventos</h5>
+          <p class="grey-text text-lighten-3">
+            Barranco, Lima. Lunes a sábado, de 8:00 a 18:00. Escribimos a
+            <a class="cyan-text text-lighten-2" href="mailto:hola@altura.cafe">hola@altura.cafe</a>.
+          </p>
+        </div>
+        <div class="col s12 m4 offset-m2">
+          <h6 class="white-text">En esta página</h6>
+          <ul class="pie-ejercicio__lista">
+            <li><a class="grey-text text-lighten-3" href="#servicios">Servicios</a></li>
+            <li><a class="grey-text text-lighten-3" href="#lectura">Rejilla</a></li>
+            <li><a class="grey-text text-lighten-3" href="../../index.html">Volver al índice</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <div class="container">
+        © <span data-anio>2026</span> ALTURA · César Huaripaucar · UTP
+        <span class="right">Materialize 1.0.0 · CDN</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="../../assets/js/site.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

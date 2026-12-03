@@ -1,0 +1,864 @@
+/* ============================================================
+   ALTURA · laboratorio de café
+   Sistema base — Sesión 17 (Materialize)
+
+   Este archivo se carga DESPUÉS de materialize.min.css: define la
+   identidad del proyecto (superficies oscuras, acentos eléctricos,
+   tipografía y ritmo) y adapta la piel de los componentes del
+   framework sin alterar su rejilla.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* Superficies y texto del laboratorio */
+  --papel: #080c11;
+  --papel-claro: #0f1620;
+  --papel-hondo: #06090d;
+  --tinta: #e8f1f8;
+  --tinta-2: #a4b5c6;
+  --tinta-3: #7b8c9e;
+  --linea: #22303f;
+  --linea-fuerte: #33475b;
+
+  /* Acentos eléctricos de la marca */
+  --acento: #3fe0c5;
+  --acento-hondo: #19b9a3;
+  --acento-2: #c8f26a;
+  --ok: #4ade80;
+  --info: #38bdf8;
+  --error: #fb7185;
+
+  /* Sombra y brillo tintados */
+  --sombra: 63 224 197;
+  --sombra-dura: 6px 6px 0 rgb(var(--sombra) / 0.09);
+  --sombra-media: 0 26px 60px -30px rgb(0 0 0 / 0.92);
+  --brillo: 0 0 0 1px rgb(var(--sombra) / 0.16), 0 22px 48px -30px rgb(var(--sombra) / 0.55);
+
+  /* Tipografía */
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --texto: "Inter", "Roboto", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* Ritmo */
+  --ancho: 1180px;
+  --radio: 4px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--papel);
+  background-image:
+    radial-gradient(900px 520px at 50% -12%, rgb(var(--sombra) / 0.13), transparent 70%),
+    linear-gradient(rgb(232 241 248 / 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(232 241 248 / 0.028) 1px, transparent 1px);
+  background-size: auto, 44px 44px, 44px 44px;
+  background-attachment: fixed, fixed, fixed;
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--acento);
+}
+
+::selection {
+  background: rgb(var(--sombra) / 0.35);
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+/* ---------- Tipografía ---------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--display);
+  color: var(--tinta);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin: 0 0 0.6em;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+}
+
+h3 {
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+}
+
+h4 {
+  font-size: 1.45rem;
+}
+
+h5 {
+  font-size: 1.18rem;
+}
+
+h6 {
+  font-size: 1rem;
+}
+
+p {
+  margin: 0 0 1.1em;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+strong {
+  font-weight: 600;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--mono);
+}
+
+/* Etiquetas de sección */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0 0 1.1em;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+
+.kicker::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--acento);
+}
+
+.lede {
+  font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+  line-height: 1.6;
+  color: var(--tinta-2);
+  max-width: 62ch;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Estructura ---------- */
+.envoltura {
+  width: min(var(--ancho), 100% - 48px);
+  margin-inline: auto;
+}
+
+.seccion {
+  padding: clamp(56px, 8vw, 96px) 0;
+}
+
+.filete {
+  border: 0;
+  border-top: 1px solid var(--linea-fuerte);
+  margin: 0;
+}
+
+.cabecera-seccion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.cabecera-seccion h2 {
+  margin: 0;
+}
+
+.cabecera-seccion .mono {
+  color: var(--tinta-3);
+}
+
+/* Botones propios (páginas sin framework) */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 46px;
+  padding: 0 1.4em;
+  border: 1px solid var(--acento);
+  border-radius: 2px;
+  background: var(--acento);
+  color: #04110f;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.boton:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 rgb(var(--sombra) / 0.22);
+}
+
+.boton--fantasma {
+  background: transparent;
+  border-color: var(--linea-fuerte);
+  color: var(--tinta);
+}
+
+.boton--acento {
+  background: var(--acento);
+  border-color: var(--acento-hondo);
+  color: #04110f;
+}
+
+.boton--acento:hover {
+  background: var(--acento-2);
+  border-color: var(--acento-2);
+}
+
+.enlace-flecha {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--tinta);
+  border-bottom: 1px solid var(--linea-fuerte);
+  padding-bottom: 0.35em;
+  transition: gap 0.18s ease, border-color 0.18s ease;
+}
+
+.enlace-flecha:hover {
+  gap: 0.9em;
+  border-color: var(--acento);
+  color: var(--acento-hondo);
+}
+
+/* Sello circular tipo tampón */
+.sello {
+  display: inline-grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  padding: 8px;
+  border: 1.5px solid var(--acento);
+  border-radius: 50%;
+  color: var(--acento-hondo);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+}
+
+/* ---------- Piel de componentes Materialize ---------- */
+
+/* Barra de navegación: el color lo aporta la clase de paleta */
+nav {
+  box-shadow: none;
+  border-bottom: 1px solid rgb(var(--sombra) / 0.25);
+  height: 72px;
+  line-height: 72px;
+}
+
+nav .brand-logo {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-size: 1.65rem;
+}
+
+nav .brand-logo .logo-punto {
+  color: var(--acento-2);
+}
+
+nav ul a {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: opacity 0.15s ease;
+}
+
+nav ul a:hover {
+  background: transparent;
+  opacity: 0.7;
+}
+
+nav i.material-icons {
+  height: 72px;
+  line-height: 72px;
+}
+
+.sidenav {
+  background: var(--papel-claro);
+  border-right: 1px solid var(--linea);
+}
+
+.sidenav .sidenav-encabezado {
+  padding: 26px 24px 18px;
+  border-bottom: 1px solid var(--linea);
+}
+
+.sidenav .sidenav-encabezado .mono {
+  color: var(--tinta-3);
+}
+
+.sidenav li > a {
+  color: var(--tinta);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  padding: 0 24px;
+}
+
+.sidenav li > a:hover {
+  background: rgb(var(--sombra) / 0.12);
+}
+
+.sidenav .subheader {
+  color: var(--tinta-3);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sidenav-trigger {
+  color: var(--tinta);
+}
+
+/* Tarjetas */
+.card {
+  background: var(--papel-claro);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio);
+  color: var(--tinta);
+  box-shadow: var(--sombra-dura);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 8px 10px 0 rgb(var(--sombra) / 0.12);
+}
+
+.card .card-content {
+  padding: 24px;
+}
+
+.card .card-content p {
+  color: var(--tinta-2);
+}
+
+.card .card-title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+}
+
+.card .card-action {
+  border-top: 1px solid var(--linea);
+  padding: 14px 24px;
+}
+
+.card .card-action a[href]:not(.btn):not(.btn-large):not(.btn-small):not(.btn-floating) {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-right: 18px;
+  color: var(--acento);
+}
+
+.card .card-action a[href]:not(.btn):not(.btn-large):not(.btn-small):not(.btn-floating):hover {
+  color: var(--acento-2);
+}
+
+.card .card-image {
+  position: relative;
+}
+
+.card .card-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(4 8 12 / 0) 38%, rgb(4 8 12 / 0.78) 100%);
+  pointer-events: none;
+}
+
+.card .card-image img {
+  border-bottom: 1px solid var(--linea);
+}
+
+.card .card-image .card-title {
+  z-index: 1;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.45);
+}
+
+/* Botones del framework */
+.btn,
+.btn-large,
+.btn-small {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  box-shadow: 0 2px 0 rgb(var(--sombra) / 0.18);
+}
+
+.btn:hover,
+.btn-large:hover {
+  box-shadow: 0 3px 0 rgb(var(--sombra) / 0.2);
+}
+
+.btn-flat,
+.waves-effect.waves-light.btn-flat {
+  font-family: var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+
+.btn-flat:hover,
+.waves-effect.waves-light.btn-flat:hover {
+  color: var(--acento);
+}
+
+.btn-floating {
+  border-radius: 2px;
+  box-shadow: var(--sombra-dura);
+}
+
+.btn-floating i {
+  font-size: 1.6rem;
+}
+
+/* Formularios */
+.input-field > label {
+  color: var(--tinta-2);
+}
+
+.input-field input:not([type="checkbox"]):not([type="radio"]),
+.input-field textarea {
+  color: var(--tinta);
+  border-bottom: 1px solid var(--linea-fuerte);
+}
+
+.input-field input::placeholder,
+.input-field textarea::placeholder {
+  color: var(--tinta-3);
+}
+
+.input-field input:focus + label,
+.input-field textarea:focus + label {
+  color: var(--acento) !important;
+}
+
+.input-field input:focus,
+.input-field textarea:focus {
+  border-bottom: 1px solid var(--acento);
+  box-shadow: 0 1px 0 0 var(--acento);
+}
+
+.input-field input.valid,
+.input-field textarea.valid {
+  border-bottom: 1px solid var(--ok);
+  box-shadow: 0 1px 0 0 var(--ok);
+}
+
+.input-field input.invalid,
+.input-field textarea.invalid {
+  border-bottom: 1px solid var(--error);
+  box-shadow: 0 1px 0 0 var(--error);
+}
+
+.input-field .helper-text {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  color: var(--tinta-3);
+}
+
+.input-field .helper-text[data-error] {
+  color: var(--error);
+}
+
+.dropdown-content {
+  background: var(--papel-claro);
+  border: 1px solid var(--linea-fuerte);
+}
+
+.dropdown-content li > a,
+.dropdown-content li > span {
+  color: var(--tinta-2);
+}
+
+.dropdown-content li:hover,
+.dropdown-content li.selected {
+  background: rgb(var(--sombra) / 0.1);
+}
+
+[type="checkbox"]:not(.filled-in) + span:not(.lever)::before,
+[type="checkbox"] + span:not(.lever)::before {
+  border-color: var(--linea-fuerte);
+}
+
+.select-wrapper input.select-dropdown {
+  color: var(--tinta);
+}
+
+.select-wrapper .caret {
+  fill: var(--tinta-2);
+}
+
+input[type="checkbox"] + span,
+label {
+  color: var(--tinta-2);
+}
+
+[type="checkbox"].filled-in:checked + span:not(.lever)::after {
+  border: 2px solid var(--acento);
+  background-color: var(--acento);
+}
+
+[type="checkbox"].filled-in:checked + span:not(.lever)::before {
+  border-right: 2px solid #04110f;
+  border-bottom: 2px solid #04110f;
+}
+
+/* Modal */
+.modal {
+  background: var(--papel-claro);
+  border: 1px solid var(--linea-fuerte);
+  border-top: 4px solid var(--acento);
+  border-radius: var(--radio);
+  color: var(--tinta);
+  box-shadow: var(--brillo);
+}
+
+.modal .modal-content h5 {
+  font-family: var(--display);
+  font-weight: 600;
+}
+
+.modal .modal-footer {
+  background: transparent;
+  border-top: 1px solid var(--linea);
+  padding: 12px 24px;
+}
+
+.modal .modal-footer .btn-flat {
+  color: var(--acento);
+}
+
+/* Aviso (toast) */
+.toast {
+  background: #15202b;
+  border: 1px solid var(--linea-fuerte);
+  border-left: 3px solid var(--acento);
+  border-radius: 2px;
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 0.88rem;
+  box-shadow: var(--sombra-media);
+}
+
+/* Componentes interactivos */
+.collapsible {
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio);
+  box-shadow: none;
+  margin: 0;
+}
+
+.collapsible li {
+  border-bottom: 1px solid var(--linea);
+}
+
+.collapsible li:last-child {
+  border-bottom: 0;
+}
+
+.collapsible-header {
+  background: var(--papel-claro);
+  border-bottom: 0;
+  padding: 18px 20px;
+  font-weight: 600;
+  font-family: var(--texto);
+  letter-spacing: -0.005em;
+}
+
+.collapsible-header i {
+  color: var(--acento);
+  margin-right: 14px;
+}
+
+.collapsible-body {
+  border-bottom: 0;
+  background: var(--papel-claro);
+  padding: 4px 20px 22px 54px;
+}
+
+.collapsible-body p {
+  color: var(--tinta-2);
+}
+
+.collapsible-popout li.active .collapsible-header {
+  background: rgb(var(--sombra) / 0.1);
+}
+
+.tabs {
+  background: transparent;
+  height: 54px;
+}
+
+.tabs .tab {
+  height: 54px;
+  line-height: 54px;
+}
+
+.tabs .tab a {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+  padding: 0 18px;
+}
+
+.tabs .tab a:hover,
+.tabs .tab a.active {
+  color: var(--tinta);
+  background: transparent;
+}
+
+.tabs .indicator {
+  background: var(--acento);
+  height: 3px;
+}
+
+.tabs-fijas .tab {
+  flex: 0 0 auto;
+}
+
+/* Pie de página */
+.page-footer {
+  border-top: 1px solid rgb(var(--sombra) / 0.28);
+  padding-top: 0;
+}
+
+.page-footer .footer-copyright {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: rgb(232 241 248 / 0.7);
+  padding: 16px 0;
+}
+
+/* Rejilla: pistas visibles en pantallas medianas */
+.row {
+  margin-bottom: 0;
+}
+
+.row .col {
+  padding: 0 12px;
+}
+
+.row > .col:first-child {
+  padding-left: 12px;
+}
+
+/* ---------- Aparición al desplazar ---------- */
+[data-revelar] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+[data-revelar].revelado {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  [data-revelar] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Enlaces de retorno (presentes en cada ejercicio) ---------- */
+.migas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 0 0;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.migas a {
+  color: var(--tinta-3);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.migas a:hover {
+  color: var(--acento);
+  border-color: var(--acento);
+}
+
+/* ---------- Bloques de código compartidos ---------- */
+.codigo {
+  background: #05090d;
+  color: #d9e6f2;
+  border-radius: var(--radio);
+  border: 1px solid var(--linea-fuerte);
+  box-shadow: 8px 8px 0 rgb(var(--sombra) / 0.1);
+  overflow: hidden;
+}
+
+.codigo__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgb(217 230 242 / 0.16);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(217 230 242 / 0.55);
+}
+
+.codigo__copiar {
+  background: transparent;
+  border: 1px solid rgb(217 230 242 / 0.32);
+  border-radius: 2px;
+  color: #d9e6f2;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.codigo__copiar:hover {
+  border-color: var(--acento-2);
+  color: var(--acento-2);
+}
+
+.codigo pre {
+  margin: 0;
+  padding: 20px 18px;
+  overflow-x: auto;
+  white-space: pre;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: #d9e6f2;
+}
+
+.codigo .comentario {
+  color: rgb(217 230 242 / 0.42);
+}
+
+.codigo .ruta {
+  color: var(--acento-2);
+}
+
+/* Contenedor Materialize con aire */
+.container {
+  width: min(var(--ancho), 100% - 32px);
+  max-width: none;
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  nav {
+    height: 64px;
+    line-height: 64px;
+  }
+
+  nav i.material-icons {
+    height: 64px;
+    line-height: 64px;
+  }
+
+  .envoltura {
+    width: calc(100% - 36px);
+  }
+}

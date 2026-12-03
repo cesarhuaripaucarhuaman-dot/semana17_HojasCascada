@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ejercicio resuelto 3 — Materialize compilado con Sass y un tema propio de dos variables.">
+  <title>Ej. 03 · Tema compilado con Sass — ALTURA</title>
+
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <!-- CSS propio compilado con Sass: ya incluye todo Materialize -->
+  <link rel="stylesheet" href="dist/custom.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <nav role="navigation">
+    <div class="nav-wrapper container">
+      <a href="../../index.html" class="brand-logo">ALTURA<span class="logo-punto">.</span></a>
+      <ul class="right">
+        <li><a href="../../index.html">← Índice</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+      <div class="migas" role="navigation" aria-label="Ruta de navegación">
+        <a href="../../index.html">Índice</a>
+        <span>/</span>
+        <span>Resueltos</span>
+        <span>/</span>
+        <span>Ejercicio 03</span>
+      </div>
+
+      <header class="portada-sass">
+        <p class="kicker">Ejercicio 03 · Sass en Windows</p>
+        <h1 class="titulo-ej">Dos variables, <br>toda la piel.</h1>
+        <p class="lede">
+          Esta página no carga Materialize por CDN: usa
+          <strong>dist/custom.css</strong>, compilado con Sass después de redefinir
+          el color principal y el secundario. La barra, los botones y los campos
+          responden a esos dos valores.
+        </p>
+        <div class="tema-chips">
+          <span class="tema-chip"><i class="material-icons">palette</i><code>$primary-color</code> #0e7c70</span>
+          <span class="tema-chip"><i class="material-icons">colorize</i><code>$secondary-color</code> #b45309</span>
+          <span class="tema-chip tema-chip--plano">dist/custom.css · 8 052 líneas · 157 KB</span>
+        </div>
+      </header>
+
+      <div class="row">
+        <div class="col s12 l7">
+          <section class="muestra" aria-label="Muestra de componentes con el tema compilado">
+            <div class="muestra__cabecera">
+              <h2 class="muestra__titulo">Muestra de componentes</h2>
+              <span class="mono">compilado</span>
+            </div>
+
+            <div class="componente">
+              <span class="componente__rotulo">Botones · <code>$secondary-color</code></span>
+              <div class="componente__fila">
+                <a class="btn waves-effect waves-light" data-aviso>Botón</a>
+                <a class="btn-floating waves-effect waves-light" data-aviso aria-label="Agregar">
+                  <i class="material-icons">add</i>
+                </a>
+                <a class="btn-flat waves-effect">Plano</a>
+              </div>
+            </div>
+
+            <div class="componente">
+              <span class="componente__rotulo">Campo activo · línea y etiqueta</span>
+              <div class="input-field" style="margin: 0; max-width: 340px;">
+                <input id="correo" type="text" autocomplete="email">
+                <label for="correo">Correo</label>
+              </div>
+            </div>
+
+            <div class="componente">
+              <span class="componente__rotulo">Interruptor y casilla</span>
+              <div class="componente__fila componente__fila--interruptores">
+                <div class="switch">
+                  <label>
+                    Apagado
+                    <input type="checkbox" checked>
+                    <span class="lever"></span>
+                    Encendido
+                  </label>
+                </div>
+                <label style="display: inline-flex; align-items: center;">
+                  <input type="checkbox" class="filled-in" checked>
+                  <span>Recordatorio</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="componente">
+              <span class="componente__rotulo">Progreso · avance de la cata</span>
+              <div class="progress">
+                <div class="determinate" style="width: 65%"></div>
+              </div>
+              <span class="mono componente__pie">65 % · tres de cuatro tazas</span>
+            </div>
+
+            <p class="muestra__nota">
+              Ninguno de estos componentes tiene clases de color: el ámbar y el
+              verde azulado vienen del CSS compilado.
+            </p>
+          </section>
+        </div>
+
+        <div class="col s12 l5">
+          <div class="codigo caja-sass">
+            <div class="codigo__barra">
+              <span>src/custom.scss</span>
+              <button class="codigo__copiar" type="button"
+                      data-copiar="$primary-color: #0e7c70;&#10;$secondary-color: #b45309;&#10;@import &quot;materialize&quot;;">Copiar</button>
+            </div>
+<pre><span class="comentario">// 1. Colores propios (antes del import)</span>
+$primary-color: <span class="ruta">#0e7c70</span>;
+$secondary-color: <span class="ruta">#b45309</span>;
+
+<span class="comentario">// 2. Importar Materialize completo</span>
+@import <span class="ruta">"materialize"</span>;</pre>
+          </div>
+
+          <div class="codigo caja-sass" style="margin-top: 18px;">
+            <div class="codigo__barra">
+              <span>CMD · compilar</span>
+              <button class="codigo__copiar" type="button"
+                      data-copiar="npx sass --quiet --load-path=node_modules/materialize-css/sass src/custom.scss dist/custom.css">Copiar</button>
+            </div>
+<pre><span class="comentario"># desde la carpeta 3-sass</span>
+<span class="ruta">npx</span> sass --quiet <span class="comentario">\</span>
+  --load-path=node_modules/materialize-css/sass <span class="comentario">\</span>
+  src/custom.scss dist/custom.css</pre>
+          </div>
+
+          <p class="nota-sass">
+            <strong>¿Por qué antes del import?</strong> Materialize declara sus
+            variables con <code>!default</code>: si ya existe un valor, lo respeta.
+            Si mueves el <code>@import</code> arriba, tus colores se ignoran.
+          </p>
+        </div>
+      </div>
+
+      <div class="row examenes">
+        <div class="col s12 m6">
+          <section class="panel-var">
+            <h2 class="panel-var__titulo">Qué controla cada variable</h2>
+            <div class="variable">
+              <span class="variable__muestra" style="background: #0e7c70;"></span>
+              <div>
+                <code>$primary-color</code>
+                <p>Fondo de la barra de navegación y del pie; texto de las pestañas.</p>
+              </div>
+            </div>
+            <div class="variable">
+              <span class="variable__muestra" style="background: #b45309;"></span>
+              <div>
+                <code>$secondary-color</code>
+                <p>Botones, botón flotante, línea de campos activos, interruptores, casillas y barras de progreso.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="col s12 m6">
+          <section class="panel-var panel-var--lista">
+            <h2 class="panel-var__titulo">Comprobación</h2>
+            <ol class="verificacion">
+              <li>La barra y el pie se ven en <strong>#0e7c70</strong>.</li>
+              <li>El botón, el flotante y el interruptor, en <strong>#b45309</strong>.</li>
+              <li>Al enfocar el correo, la línea y la etiqueta toman el secundario.</li>
+              <li>Cambia un color en <code>src/custom.scss</code> y recompila.</li>
+              <li>Compara el peso de <code>dist/custom.css</code> con el minificado del framework.</li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <div class="row pie-sass">
+        <div class="col s12 m7">
+          <h5 class="white-text">Tema compilado en el laboratorio</h5>
+          <p class="grey-text text-lighten-3">
+            Este pie también usa <code>$primary-color</code>. El CSS se generó con
+            Sass 1.108.2 sobre Materialize 1.0.0, sin editar la carpeta
+            <code>node_modules</code>.
+          </p>
+        </div>
+        <div class="col s12 m4 offset-m1">
+          <h6 class="white-text">Volver</h6>
+          <ul class="pie-sass__lista">
+            <li><a class="grey-text text-lighten-3" href="../../index.html">Índice de la sesión</a></li>
+            <li><a class="grey-text text-lighten-3" href="../2-formulario-modal/index.html">Ejercicio 02</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <div class="container">
+        © <span data-anio>2026</span> ALTURA · César Huaripaucar · UTP
+        <span class="right">Ejercicio 03 — Sass</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="../../assets/js/site.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

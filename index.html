@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sesión 17 — Materialize: ejercicios resueltos y propuestos del curso Hojas de Estilo en Cascada Avanzado (UTP).">
+  <title>ALTURA · Sesión 17 — Materialize</title>
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/menu.css">
+</head>
+<body>
+
+  <header class="menu-nav">
+    <div class="envoltura">
+      <div class="menu-nav__fila">
+        <a class="marca" href="index.html" aria-label="ALTURA, inicio">
+          <span class="marca__nombre">ALTURA<span>.</span></span>
+          <span class="marca__lema">laboratorio de café</span>
+        </a>
+
+        <nav class="menu-nav__enlaces" aria-label="Secciones del índice">
+          <a href="#resueltos">Resueltos</a>
+          <a href="#propuestos">Propuestos</a>
+          <a href="#abrir">Cómo abrirlo</a>
+        </nav>
+
+        <a class="boton menu-nav__cta" href="CUESTIONARIO.md">Cuestionario</a>
+
+        <button class="menu-nav__boton" type="button" data-menu-boton
+                aria-expanded="false" aria-controls="menu-panel">
+          Índice
+        </button>
+      </div>
+
+      <div class="menu-nav__panel" id="menu-panel" data-menu-panel hidden>
+        <a href="#resueltos">Resueltos</a>
+        <a href="#propuestos">Propuestos</a>
+        <a href="#abrir">Cómo abrirlo</a>
+        <a href="CUESTIONARIO.md">Cuestionario</a>
+        <a href="README.md">Leerme</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada">
+      <div class="envoltura">
+        <div class="portada__rejilla">
+          <div>
+            <p class="kicker">Sesión 17 · Unidad 4 — Extensiones con frameworks</p>
+            <h1 class="portada__titulo">
+              <span class="tinta">Material</span>
+              <span class="contorno">ize<span class="punto">.</span></span>
+            </h1>
+            <p class="portada__lede">
+              Siete páginas construidas sobre una sola marca de café. La rejilla de
+              doce columnas, los componentes con onda y un tema compilado con Sass,
+              reunidos en un laboratorio que se puede revisar archivo por archivo.
+            </p>
+            <div class="portada__acciones">
+              <a class="boton boton--acento" href="#resueltos">Ver los resueltos</a>
+              <a class="boton boton--fantasma" href="#abrir">Cómo abrirlo</a>
+            </div>
+            <ul class="portada__meta">
+              <li>UTP · 2026</li>
+              <li>HTML, CSS y JS separados</li>
+              <li>Materialize 1.0.0 por CDN</li>
+            </ul>
+          </div>
+
+          <aside class="ficha-tecnica" aria-label="Ficha de la entrega">
+            <div class="ficha-tecnica__cabecera">
+              <div>
+                <p class="mono">Ficha de la entrega</p>
+                <h2>Hojas de Estilo en Cascada Avanzado</h2>
+              </div>
+            </div>
+            <dl>
+              <dt>Docente</dt>
+              <dd>Antonio Arroyo Paz</dd>
+              <dt>Curso</dt>
+              <dd>100000SI58</dd>
+              <dt>Unidad</dt>
+              <dd>Unidad 4 — Frameworks</dd>
+              <dt>Semana</dt>
+              <dd>Sesión 17 · 90 min</dd>
+              <dt>Entregables</dt>
+              <dd>3 resueltos + 4 propuestos</dd>
+              <dt>Versión</dt>
+              <dd>Materialize 1.0.0</dd>
+            </dl>
+            <span class="sello">UTP · 2026<br>Sesión 17<br>Materialize</span>
+          </aside>
+        </div>
+
+        <div class="tira" style="margin-top: clamp(36px, 5vw, 64px);">
+          <div class="tira__dato"><strong>07</strong><span>páginas</span></div>
+          <div class="tira__dato"><strong>12</strong><span>columnas</span></div>
+          <div class="tira__dato"><strong>03</strong><span>resueltos</span></div>
+          <div class="tira__dato"><strong>04</strong><span>propuestos</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="resueltos">
+      <div class="envoltura">
+        <div class="cabecera-seccion">
+          <div>
+            <p class="kicker">Parte 2 · Ejercicios resueltos</p>
+            <h2>Los tres del laboratorio</h2>
+          </div>
+          <span class="mono">01 — 03</span>
+        </div>
+
+        <div class="rejilla-ejercicios rejilla-ejercicios--tres">
+          <a class="ficha-ej" href="resueltos/1-navegacion-tarjetas/index.html" data-revelar>
+            <div class="ficha-ej__media">
+              <span class="ficha-ej__num">Ej. 01</span>
+              <img src="assets/img/barra-filtrado.jpg" alt="Barra de filtrado de café en ALTURA" loading="lazy">
+            </div>
+            <div class="ficha-ej__cuerpo">
+              <h3>Barra, rejilla y flotante</h3>
+              <p>Portada de servicios con barra adaptable, tres tarjetas y un botón flotante que responde con un aviso.</p>
+            </div>
+            <div class="ficha-ej__pie">
+              <div class="etiquetas">
+                <span class="etiqueta">nav</span>
+                <span class="etiqueta">grid</span>
+                <span class="etiqueta">waves</span>
+              </div>
+              <span class="ficha-ej__abrir">Abrir →</span>
+            </div>
+          </a>
+
+          <a class="ficha-ej" href="resueltos/2-formulario-modal/index.html" data-revelar>
+            <div class="ficha-ej__media">
+              <span class="ficha-ej__num">Ej. 02</span>
+              <img src="assets/img/cafeteria-salon.jpg" alt="Salón de la cafetería ALTURA" loading="lazy">
+            </div>
+            <div class="ficha-ej__cuerpo">
+              <h3>Reserva con modal</h3>
+              <p>Formulario de cata con etiquetas flotantes, validación nativa y los términos dentro de un modal.</p>
+            </div>
+            <div class="ficha-ej__pie">
+              <div class="etiquetas">
+                <span class="etiqueta">input-field</span>
+                <span class="etiqueta">modal</span>
+                <span class="etiqueta">toast</span>
+              </div>
+              <span class="ficha-ej__abrir">Abrir →</span>
+            </div>
+          </a>
+
+          <a class="ficha-ej" href="resueltos/3-sass/index.html" data-revelar>
+            <div class="ficha-ej__media">
+              <span class="ficha-ej__num">Ej. 03</span>
+              <img src="assets/img/saco-granos.jpg" alt="Saco de granos de café de especialidad" loading="lazy">
+            </div>
+            <div class="ficha-ej__cuerpo">
+              <h3>Tema compilado con Sass</h3>
+              <p>Un CSS propio generado con npm y Sass: dos variables redefinidas antes del import cambian toda la piel.</p>
+            </div>
+            <div class="ficha-ej__pie">
+              <div class="etiquetas">
+                <span class="etiqueta">sass</span>
+                <span class="etiqueta">npm</span>
+                <span class="etiqueta">tema</span>
+              </div>
+              <span class="ficha-ej__abrir">Abrir →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="propuestos" style="padding-top: 0;">
+      <div class="envoltura">
+        <div class="cabecera-seccion">
+          <div>
+            <p class="kicker">Parte 3 · Ejercicios propuestos</p>
+            <h2>Cuatro variaciones</h2>
+          </div>
+          <span class="mono">04 — 07</span>
+        </div>
+
+        <div class="rejilla-ejercicios rejilla-ejercicios--dos">
+          <a class="ficha-ej" href="propuestos/1-portafolio/index.html" data-revelar>
+            <div class="ficha-ej__media">
+              <span class="ficha-ej__num">Ej. 04</span>
+              <img src="assets/img/cafeteria-interior.jpg" alt="Interior de la cafetería ALTURA" loading="lazy">
+            </div>
+            <div class="ficha-ej__cuerpo">
+              <h3>Portafolio de tostadora</h3>
+              <p>Cuatro lotes en tarjetas con imagen. La rejilla pasa de una columna en móvil a dos en tableta y cuatro en laptop.</p>
+            </div>
+            <div class="ficha-ej__pie">
+              <div class="etiquetas">
+                <span class="etiqueta">card-image</span>
+                <span class="etiqueta">s12 m6 l3</span>
+                <span class="etiqueta">paleta</span>
+              </div>
+              <span class="ficha-ej__abrir">Abrir →</span>
+            </div>
+          </a>
+
+          <a class="ficha-ej" href="propuestos/2-contacto/index.html" data-revelar>
+            <div class="ficha-ej__media">
+              <span class="ficha-ej__num">Ej. 05</span>
+              <img src="assets/img/taza-vapor.jpg" alt="Taza de café con vapor" loading="lazy">
+            </div>
+            <div class="ficha-ej__cuerpo">
+              <h3>Contacto con asunto</h3>
+              <p>Nombre, correo, asunto y mensaje. Errores escritos a mano con <code>data-error</code> y aviso al enviar.</p>
+            </div>
+            <div class="ficha-ej__pie">
+              <div class="etiquetas">
+                <span class="etiqueta">validate</span>
+                <span class="etiqueta">select</span>
+                <span class="etiqueta">toast</span>
+              </div>
+              <span class="ficha-ej__abrir">Abrir →</span>
+            </div>
+          </a>
+
+          <a class="ficha-ej" href="propuestos/3-componentes/index.html" data-revelar>
+            <div class="ficha-ej__media">
+              <span class="ficha-ej__num">Ej. 06</span>
+              <img src="assets/img/cafeteria-sol.jpg" alt="Mesa junto a la ventana en ALTURA" loading="lazy">
+            </div>
+            <div class="ficha-ej__cuerpo">
+              <h3>Manual de barra</h3>
+              <p>Preguntas plegables, pestañas por método, un modal de reserva y acceso flotante. Todo depende de una línea.</p>
+            </div>
+            <div class="ficha-ej__pie">
+              <div class="etiquetas">
+                <span class="etiqueta">collapsible</span>
+                <span class="etiqueta">tabs</span>
+                <span class="etiqueta">modal</span>
+              </div>
+              <span class="ficha-ej__abrir">Abrir →</span>
+            </div>
+          </a>
+
+          <a class="ficha-ej" href="propuestos/4-tres-enfoques/index.html" data-revelar>
+            <div class="ficha-ej__media">
+              <span class="ficha-ej__num">Ej. 07</span>
+              <img src="assets/img/granos-tostados.jpg" alt="Granos de café tostados" loading="lazy">
+            </div>
+            <div class="ficha-ej__cuerpo">
+              <h3>Una tarjeta, tres enfoques</h3>
+              <p>El mismo producto en Materialize, Bootstrap y CSS propio, con una tabla comparativa medida sobre esta entrega.</p>
+            </div>
+            <div class="ficha-ej__pie">
+              <div class="etiquetas">
+                <span class="etiqueta">comparativa</span>
+                <span class="etiqueta">bootstrap</span>
+                <span class="etiqueta">css propio</span>
+              </div>
+              <span class="ficha-ej__abrir">Abrir →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="abrir" style="background: var(--papel-hondo); border-top: 1px solid var(--linea-fuerte); border-bottom: 1px solid var(--linea-fuerte);">
+      <div class="envoltura">
+        <div class="cabecera-seccion">
+          <div>
+            <p class="kicker">Antes de revisar</p>
+            <h2>Cómo abrirlo sin sorpresas</h2>
+          </div>
+        </div>
+
+        <div class="abrir">
+          <ol class="pasos">
+            <li>
+              <div>
+                <strong>Abre la carpeta completa</strong>
+                <span>No muevas archivos sueltos: las rutas son relativas y las fotos viven en <code>assets/img</code>.</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Levanta un servidor local</strong>
+                <span>Desde la raíz del proyecto, con Python o con Node. Los dos comandos están al costado.</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Recorre el índice</strong>
+                <span>Cada ficha abre su ejercicio y cada ejercicio tiene un enlace de vuelta al índice en la cabecera.</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Comprueba la red</strong>
+                <span>F12 → Network: <code>materialize.min.css</code> y <code>materialize.min.js</code> deben responder 200. Si aparecen en rojo, revisa la conexión.</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>El ejercicio 3 ya trae el CSS compilado</strong>
+                <span><code>dist/custom.css</code> se generó con Sass. Para rehacerlo, sigue los pasos del LEEME dentro de esa carpeta.</span>
+              </div>
+            </li>
+          </ol>
+
+          <div>
+            <div class="codigo">
+              <div class="codigo__barra">
+                <span>Terminal · raíz del proyecto</span>
+                <button class="codigo__copiar" type="button" data-copiar="python -m http.server 8080">Copiar</button>
+              </div>
+<pre><span class="comentario"># opción 1 — Python 3</span>
+<span class="ruta">python</span> -m http.server 8080
+
+<span class="comentario"># opción 2 — Node</span>
+<span class="ruta">npx</span> http-server -p 8080
+
+<span class="comentario"># luego abre</span>
+http://localhost:8080</pre>
+            </div>
+
+            <div class="criterios" aria-label="Criterios de evaluación sugeridos">
+              <div class="criterios__fila">
+                <span>Rejilla, componentes y efectos</span><em>40 %</em>
+                <div class="criterios__barra"><span style="width: 40%"></span></div>
+              </div>
+              <div class="criterios__fila">
+                <span>Diseño responsivo comprobado</span><em>25 %</em>
+                <div class="criterios__barra"><span style="width: 25%"></span></div>
+              </div>
+              <div class="criterios__fila">
+                <span>Orden y legibilidad del código</span><em>15 %</em>
+                <div class="criterios__barra"><span style="width: 15%"></span></div>
+              </div>
+              <div class="criterios__fila">
+                <span>Creatividad y presentación</span><em>20 %</em>
+                <div class="criterios__barra"><span style="width: 20%"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="envoltura">
+      <div class="pie__rejilla">
+        <div>
+          <p class="pie__marca">ALTURA<span>.</span></p>
+          <p class="pie__nota" style="margin-top: 18px;">
+            Café de especialidad, Barranco. La marca es el hilo conductor de los
+            siete ejercicios: cambia el componente, no el criterio.
+          </p>
+        </div>
+        <div>
+          <nav class="pie__enlaces" aria-label="Enlaces del pie">
+            <a href="#resueltos">Resueltos</a>
+            <a href="#propuestos">Propuestos</a>
+            <a href="CUESTIONARIO.md">Cuestionario</a>
+            <a href="README.md">Leerme</a>
+          </nav>
+        </div>
+      </div>
+      <div class="pie__legal">
+        <span>© <span data-anio>2026</span> ALTURA · César Huaripaucar · UTP</span>
+        <span>Sesión 17 — Materialize 1.0.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
